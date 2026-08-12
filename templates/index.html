@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero__inner">
+    <p class="eyebrow" data-reveal>
+      <i data-lucide="sparkles" class="eyebrow__icon"></i>
+      Génération assistée par IA
+    </p>
+
+    <h1 class="hero__title" data-reveal>
+      Décrivez votre prestation.<br class="hero__break">
+      Recevez votre facture.
+    </h1>
+
+    <p class="hero__subtitle" data-reveal>
+      Racontez ce que vous avez facturé en une phrase, l'IA structure les lignes,
+      vous vérifiez et ajustez, puis téléchargez un PDF de facture conforme.
+    </p>
+
+    <div class="hero__actions" data-reveal>
+      <a href="{{ url_for('create_page') }}" class="btn btn--primary btn--lg">
+        Créer une facture
+        <i data-lucide="arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how__inner">
+    <h2 class="section-title">Trois étapes, aucune ligne à taper à la main</h2>
+    <ol class="how__list">
+      <li class="how__item">
+        <span class="how__index">01</span>
+        <i data-lucide="pencil-line" class="how__icon"></i>
+        <h3>Décrivez la prestation</h3>
+        <p>« 3 jours de développement à 450€/jour, 1 logo à 200€, remise de 10% » — en langage naturel, comme vous le diriez à voix haute.</p>
+      </li>
+      <li class="how__item">
+        <span class="how__index">02</span>
+        <i data-lucide="wand-sparkles" class="how__icon"></i>
+        <h3>L'IA structure les lignes</h3>
+        <p>Désignations, quantités et prix sont extraits automatiquement, sans jamais inventer une prestation non mentionnée.</p>
+      </li>
+      <li class="how__item">
+        <span class="how__index">03</span>
+        <i data-lucide="file-check-2" class="how__icon"></i>
+        <h3>Vérifiez et téléchargez</h3>
+        <p>Ajustez librement chaque ligne, puis générez un PDF de facture conforme, prêt à envoyer.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="value">
+  <div class="value__inner">
+    <div class="value__card">
+      <i data-lucide="shield-check"></i>
+      <h3>Vous gardez le contrôle</h3>
+      <p>Aucune facture n'est générée sans validation humaine. Chaque ligne reste modifiable avant export.</p>
+    </div>
+    <div class="value__card">
+      <i data-lucide="scale"></i>
+      <h3>Mentions légales incluses</h3>
+      <p>Numéro de facture, TVA, pénalités de retard : le PDF généré respecte les mentions obligatoires en France.</p>
+    </div>
+    <div class="value__card">
+      <i data-lucide="zap"></i>
+      <h3>Rapide, sans jargon</h3>
+      <p>Pas de formulaire interminable : décrivez simplement ce que vous avez fait.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

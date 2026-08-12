@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Créer une facture — FactureIA{% endblock %}
+{% block body_class %}page-create{% endblock %}
+{% block content %}
+
+<section class="create">
+  <div class="create__inner">
+
+    <header class="create__header">
+      <p class="eyebrow"><i data-lucide="file-plus" class="eyebrow__icon"></i>Nouvelle facture</p>
+      <h1>Renseignez les informations</h1>
+      <p class="create__lede">Complétez l'émetteur et le client, puis décrivez librement la prestation à facturer.</p>
+    </header>
+
+    <form id="createForm" class="create-form" novalidate>
+
+      <fieldset class="create-form__block">
+        <legend><i data-lucide="building-2"></i>Émetteur</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="emNom">Nom / raison sociale <span class="req">*</span></label>
+            <input type="text" id="emNom" required placeholder="Ex. Claire Dubois — Conseil">
+          </div>
+          <div class="field">
+            <label for="emSiret">SIRET</label>
+            <input type="text" id="emSiret" placeholder="Ex. 812 345 678 00019">
+          </div>
+          <div class="field field--wide">
+            <label for="emAdresse">Adresse</label>
+            <input type="text" id="emAdresse" placeholder="Ex. 12 rue des Lilas, 75011 Paris">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="create-form__block">
+        <legend><i data-lucide="user"></i>Client</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="clNom">Nom / raison sociale <span class="req">*</span></label>
+            <input type="text" id="clNom" required placeholder="Ex. Atelier Nova SAS">
+          </div>
+          <div class="field field--wide">
+            <label for="clAdresse">Adresse</label>
+            <input type="text" id="clAdresse" placeholder="Ex. 8 avenue Foch, 69003 Lyon">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="create-form__block">
+        <legend><i data-lucide="calendar"></i>Détails de la facture</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="numFacture">Numéro de facture <span class="req">*</span></label>
+            <input type="text" id="numFacture" placeholder="Ex. 2026-014">
+          </div>
+          <div class="field">
+            <label for="dateFacture">Date de facture</label>
+            <input type="date" id="dateFacture">
+          </div>
+          <div class="field">
+            <label for="datePrestation">Date de la prestation</label>
+            <input type="date" id="datePrestation">
+          </div>
+          <div class="field">
+            <label for="conditionsPaiement">Conditions de paiement</label>
+            <input type="text" id="conditionsPaiement" placeholder="Ex. Paiement à 30 jours">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="create-form__text">
+        <div class="field field--textarea">
+          <label for="description">Décrivez la prestation</label>
+          <textarea id="description" rows="6" placeholder="Ex. 3 jours de développement web à 450€/jour, 1 logo à 200€, remise de 10% pour client fidèle, TVA 20%" required></textarea>
+          <div class="field__meta">
+            <span class="char-counter" id="charCounter">0 caractère</span>
+            <span class="field__hint">Plus la description est précise (quantités, prix, remise, TVA), plus les lignes générées seront fiables.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="create-form__error" id="formError" role="alert" hidden>
+        <i data-lucide="alert-circle"></i>
+        <span id="formErrorText"></span>
+      </div>
+
+      <div class="create-form__actions">
+        <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+          <span class="btn__label">Générer les lignes de facture</span>
+          <i data-lucide="arrow-right" class="btn__icon"></i>
+        </button>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<div class="loading-overlay" id="loadingOverlay" hidden aria-hidden="true">
+  <div class="loading-panel">
+    <div class="loading-panel__spinner" aria-hidden="true">
+      <i data-lucide="refresh-cw"></i>
+    </div>
+    <h2>Structuration en cours</h2>
+    <ul class="loading-steps" id="loadingSteps">
+      <li data-step="0">Lecture de la description&hellip;</li>
+      <li data-step="1">Identification des prestations&hellip;</li>
+      <li data-step="2">Calcul des montants&hellip;</li>
+      <li data-step="3">Préparation de la vérification&hellip;</li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
